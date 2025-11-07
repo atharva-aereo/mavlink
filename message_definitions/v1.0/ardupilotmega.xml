@@ -1698,6 +1698,24 @@
       <field type="uint8_t" name="custom_len">Custom Byte Length.</field>
       <field type="uint8_t[24]" name="custom_bytes">Custom Bytes.</field>
     </message>
+    <message id="187" name="TERRAIN_PREFETCH_BLOCK">
+        <description>GCS-communicated grid blocks that are required for the mission</description>
+        <field name="expected_blocks" type="uint16_t">No. blocks expected to be received from the GCS for the current session</field>
+        <field name="lat_deg" type="int16_t">Integer Latitude for the 1x1 deg tile</field>
+        <field name="lon_deg" type="int16_t">Integer Longitude for the 1x1 deg tile</field>
+        <field name="grid_spacing" type="uint16_t">Grid spacing or terrain spacing</field>
+        <field name="grid_idx_x" type="uint16_t[20]">North indices of the grid blocks wrt to the SW corner of 1x1 deg tile</field>
+        <field name="grid_idx_y" type="uint16_t[20]">East indices of the grid blocks wrt to the SW corner of 1x1 deg tile</field>
+    </message>
+    <message id="188" name="TERRAIN_PREFETCH_ACK">
+        <description>Autopilot's acknowledgement for the GCS-communicated grid blocks</description>
+        <field name="lat_deg" type="int16_t">Integer Latitude for the 1x1 deg tile</field>
+        <field name="lon_deg" type="int16_t">Integer Longitude for the 1x1 deg tile</field>
+        <field name="grid_spacing" type="uint16_t">Grid spacing or terrain spacing</field>
+        <field name="grid_idx_x" type="uint16_t[20]">North indices of the grid blocks wrt to the SW corner of 1x1 deg tile</field>
+        <field name="grid_idx_y" type="uint16_t[20]">East indices of the grid blocks wrt to the SW corner of 1x1 deg tile</field>
+        <field name="prefetch_status" type="uint8_t[20]">Convey whether the respective blocks were successfully received</field>
+    </message>
     <message id="191" name="MAG_CAL_PROGRESS">
       <description>Reports progress of compass calibration.</description>
       <field type="uint8_t" name="compass_id" instance="true">Compass being calibrated.</field>
